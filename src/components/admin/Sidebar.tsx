@@ -37,6 +37,7 @@ const SECTIONS: SidebarSection[] = [
       { href: "/admin/rentals/new", label: "대출 등록" },
       { href: "/admin/rentals/return", label: "대출 목록" },
       { href: "/admin/rentals/overdue", label: "연체 목록" },
+      { href: "/admin/rentals/history", label: "전체 대출 이력" },
       { href: "/admin/notifications", label: "알림 발송 이력" },
     ],
   },
