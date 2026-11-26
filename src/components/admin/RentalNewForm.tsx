@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { RENTAL_POLICY, UNCATEGORIZED_LABEL } from "@/lib/policies";
+import { RENTAL_POLICY, UNCATEGORIZED_LABEL, maxConcurrentHoldings } from "@/lib/policies";
 
 type Book = {
   id: string;
@@ -328,7 +328,7 @@ export function RentalNewForm() {
               />
               <Check
                 ok={elig.holding_remaining > 0}
-                label={`동시 보유 잔여 ${elig.holding_remaining}권 (현재 ${elig.current_holding}/${RENTAL_POLICY.MAX_CONCURRENT_HOLDINGS})`}
+                label={`동시 보유 잔여 ${elig.holding_remaining}권 (현재 ${elig.current_holding}/${maxConcurrentHoldings()})`}
               />
               <Check
                 ok={!elig.blacklisted}

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { RENTAL_POLICY } from "@/lib/policies";
+import { RENTAL_POLICY, maxConcurrentHoldings } from "@/lib/policies";
 import { BookCover } from "@/components/member/BookCover";
 import { ReturnRequestButton } from "@/components/member/ReturnRequestButton";
 import { cn } from "@/lib/utils";
@@ -152,7 +152,7 @@ export default async function MyRentalsPage() {
   );
   const holdingRemaining = Math.max(
     0,
-    RENTAL_POLICY.MAX_CONCURRENT_HOLDINGS - activeCount,
+    maxConcurrentHoldings() - activeCount,
   );
 
   const statCardClass =
@@ -204,7 +204,7 @@ export default async function MyRentalsPage() {
             {activeCount}
             <span className={statSubClass}>
               {" "}
-              / {RENTAL_POLICY.MAX_CONCURRENT_HOLDINGS}
+              / {maxConcurrentHoldings()}
             </span>
           </div>
           <div className="text-xs text-ink-muted">잔여 {holdingRemaining}권</div>
@@ -411,7 +411,7 @@ export default async function MyRentalsPage() {
         <div>
           월 최대 대출: {RENTAL_POLICY.MAX_MONTHLY_RENTALS}회 (매월 1일 리셋)
         </div>
-        <div>동시 보유: 최대 {RENTAL_POLICY.MAX_CONCURRENT_HOLDINGS}권</div>
+        <div>동시 보유: 최대 {maxConcurrentHoldings()}권</div>
         <div>마일리지: 정상 반납 +10점 · 연체 반납 -5점</div>
       </section>
     </div>

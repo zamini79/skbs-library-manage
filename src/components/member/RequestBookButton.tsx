@@ -12,7 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { RENTAL_POLICY } from "@/lib/policies";
+import { RENTAL_POLICY, maxConcurrentHoldings } from "@/lib/policies";
 
 type Eligibility = {
   eligible?: boolean;
@@ -52,7 +52,7 @@ function eligibilityReasons(e: Eligibility | null | undefined): string[] {
     );
   if (typeof e.holding_remaining === "number" && e.holding_remaining <= 0)
     out.push(
-      `동시에 보유할 수 있는 도서(${RENTAL_POLICY.MAX_CONCURRENT_HOLDINGS}권)를 모두 대출 중입니다 (현재 ${e.current_holding ?? 0}/${RENTAL_POLICY.MAX_CONCURRENT_HOLDINGS}권). 먼저 반납해주세요.`,
+      `동시에 보유할 수 있는 도서(${maxConcurrentHoldings()}권)를 모두 대출 중입니다 (현재 ${e.current_holding ?? 0}/${maxConcurrentHoldings()}권). 먼저 반납해주세요.`,
     );
   if (e.has_overdue)
     out.push(
