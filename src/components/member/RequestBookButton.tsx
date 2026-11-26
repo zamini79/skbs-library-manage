@@ -24,11 +24,25 @@ type Eligibility = {
   holding_remaining?: number;
   overdue_count?: number;
   has_overdue?: boolean;
+  in_cooldown?: boolean;
+  cooldown_until?: string | null;
+  blacklisted?: boolean;
+  blacklist_until?: string | null;
 };
+
+function fmtKstDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
+}
 
 function eligibilityReasons(e: Eligibility | null | undefined): string[] {
   if (!e) return [];
   const out: string[] = [];
+  if (e.blacklisted)
+    out.push(
+      e.blacklist_until
+        ? `대출이 제한된 계정입니다 (${fmtKstDate(e.blacklist_until)}까지). 자세한 내용은 도서관 관리자에게 문의해주세요.`
+        : "대출이 제한된 계정입니다. 자세한 내용은 도서관 관리자에게 문의해주세요.",
+    );
   if (e.book_active === false) out.push("도서가 폐기·정리되어 대출할 수 없습니다.");
   if (e.book_available === false)
     out.push("이 도서는 현재 대출 중이거나 가용 수량이 없습니다.");
@@ -43,6 +57,10 @@ function eligibilityReasons(e: Eligibility | null | undefined): string[] {
   if (e.has_overdue)
     out.push(
       `연체된 대출이 있습니다 (${e.overdue_count ?? 0}건). 반납 후 다시 시도해주세요.`,
+    );
+  if (e.in_cooldown && e.cooldown_until)
+    out.push(
+      `연체 반납에 따른 대출 제한 기간입니다 (${fmtKstDate(e.cooldown_until)}까지).`,
     );
   return out;
 }

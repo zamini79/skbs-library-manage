@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { UNCATEGORIZED_LABEL } from "@/lib/policies";
+import { RENTAL_POLICY, UNCATEGORIZED_LABEL } from "@/lib/policies";
 
 type Book = {
   id: string;
@@ -39,6 +39,8 @@ type Eligibility = {
   cooldown_until: string | null;
   in_cooldown: boolean;
   cooldown_days_remaining: number;
+  blacklisted?: boolean;
+  blacklist_until?: string | null;
 };
 
 function useDebounce<T>(value: T, ms: number): T {
@@ -322,11 +324,23 @@ export function RentalNewForm() {
               <Check ok={elig.book_available} label="도서 가용 수량 > 0" />
               <Check
                 ok={elig.monthly_remaining > 0}
-                label={`이번 달 대출 잔여 ${elig.monthly_remaining}회 (현재 ${elig.monthly_count}/2)`}
+                label={`이번 달 대출 잔여 ${elig.monthly_remaining}회 (현재 ${elig.monthly_count}/${RENTAL_POLICY.MAX_MONTHLY_RENTALS})`}
               />
               <Check
                 ok={elig.holding_remaining > 0}
-                label={`동시 보유 잔여 ${elig.holding_remaining}권 (현재 ${elig.current_holding}/2)`}
+                label={`동시 보유 잔여 ${elig.holding_remaining}권 (현재 ${elig.current_holding}/${RENTAL_POLICY.MAX_CONCURRENT_HOLDINGS})`}
+              />
+              <Check
+                ok={!elig.blacklisted}
+                label={
+                  elig.blacklisted
+                    ? `블랙리스트 등록 회원 (${
+                        elig.blacklist_until
+                          ? `~${new Date(elig.blacklist_until).toLocaleDateString("ko-KR")} 까지`
+                          : "무기한"
+                      })`
+                    : "블랙리스트 아님"
+                }
               />
               <Check ok={!elig.has_overdue} label={`연체 보유 없음 (현재 ${elig.overdue_count}건)`} />
               <Check

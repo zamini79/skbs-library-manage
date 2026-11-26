@@ -7,6 +7,13 @@ export const RENTAL_POLICY = {
   EMAIL_DOMAIN: "@sk.com",
 } as const;
 
+// 블랙리스트 — 등록/해제는 마스터 관리자가 수동으로. 차단 판정은 DB check_rental_eligibility.
+export const BLACKLIST_POLICY = {
+  /** 이 일수 이상 연체 중인 회원을 블랙리스트 화면에 "장기 연체자" 후보로 표시 */
+  LONG_OVERDUE_DAYS: 30,
+  REASON_MAX_LEN: 500,
+} as const;
+
 export const MILEAGE_POLICY = {
   ON_TIME_RETURN: 10,
   OVERDUE_RETURN: -5,

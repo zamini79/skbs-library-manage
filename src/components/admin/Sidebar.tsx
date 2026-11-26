@@ -43,7 +43,10 @@ const SECTIONS: SidebarSection[] = [
   },
   {
     title: "회원",
-    items: [{ href: "/admin/members", label: "회원 목록" }],
+    items: [
+      { href: "/admin/members", label: "회원 목록" },
+      { href: "/admin/blacklist", label: "블랙리스트" },
+    ],
   },
   {
     title: "설정",

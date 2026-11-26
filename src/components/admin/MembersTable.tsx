@@ -22,6 +22,8 @@ export type MemberRow = {
   books: Array<{ title: string; overdue: boolean }>;
   hasOverdue: boolean;
   holdingCount: number;
+  /** 현재 블랙리스트(대출 제한) 중 */
+  blacklisted: boolean;
 };
 
 type SortCol = "name" | "employee_no" | "email" | "department" | "holding";
@@ -174,11 +176,18 @@ export function MembersTable({ members }: { members: MemberRow[] }) {
                     )}
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
-                    {m.hasOverdue ? (
-                      <span className="badge-overdue">연체</span>
-                    ) : (
-                      <span className="text-xs text-muted-foreground">정상</span>
-                    )}
+                    <div className="flex flex-col items-start gap-1">
+                      {m.hasOverdue ? (
+                        <span className="badge-overdue">연체</span>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">정상</span>
+                      )}
+                      {m.blacklisted && (
+                        <a href="/admin/blacklist" className="badge-overdue">
+                          대출 제한
+                        </a>
+                      )}
+                    </div>
                   </TableCell>
                 </TableRow>
               ))

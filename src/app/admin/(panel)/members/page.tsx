@@ -5,6 +5,7 @@
 import { requireAny } from "@/lib/auth/admin-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { MembersTable, type MemberRow } from "@/components/admin/MembersTable";
+import { fetchActiveBlacklist } from "@/lib/blacklist";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,11 @@ export default async function AdminMembersPage() {
       `,
     )
     .order("name", { ascending: true });
+
+  // 현재 대출 제한(블랙리스트) 중인 회원
+  const blacklisted = await fetchActiveBlacklist(supabase).catch(
+    () => new Map<string, unknown>(),
+  );
 
   const members: MemberRow[] = ((data as unknown as Array<{
     id: string;
@@ -54,6 +60,7 @@ export default async function AdminMembersPage() {
       books,
       hasOverdue: books.some((b) => b.overdue),
       holdingCount: books.length,
+      blacklisted: blacklisted.has(u.id),
     };
   });
 
